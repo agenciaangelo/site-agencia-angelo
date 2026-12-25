@@ -189,7 +189,7 @@ footer{background:var(--k);color:#e6d6cc;padding-block:64px 36px;font-size:16px}
 <section id="contato" class="sec"><div class="in"><h2>Vamos conversar sobre a sua empresa?</h2><div class="co"><div>
 <fieldset><legend>Sua área</legend><div class="ch" id="c1"></div></fieldset><fieldset><legend>O que você procura</legend><div class="ch" id="c2"></div></fieldset>
 <label for="nm">Seu nome</label><input id="nm" autocomplete="given-name" placeholder="Como podemos te chamar" maxlength="60"></div>
-<div class="zp"><div class="zt"><span><svg aria-hidden="true"><use href="#A"/></svg></span>Agência Ângelo</div><div class="zb"><div id="ms" aria-live="polite">Oi! Vim pelo site e quero conversar sobre a minha empresa.</div></div><a class="bt" id="go" href="https://wa.me/5584991236489" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</a><small>(84) 99123-6489</small></div></div></div></section></main>
+<div class="zp"><div class="zt"><span><svg aria-hidden="true"><use href="#A"/></svg></span>Agência Ângelo</div><div class="zb"><div id="ms" aria-live="polite">Oi! Vim pelo site e quero conversar sobre o meu marketing.</div></div><a class="bt" id="go" href="https://wa.me/5584991236489" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</a><small>(84) 99123-6489</small></div></div></div></section></main>
 <footer><div class="in"><div class="fo"><div><a class="lg" href="#topo"><svg aria-hidden="true"><use href="#A"/></svg>Agência Ângelo</a><p>Marketing estratégico e execução. Natal, Rio Grande do Norte.</p></div><div><b>Agência</b><a href="#trabalhos">Trabalhos</a><a href="#servicos">O que fazemos</a><a href="#saude">Saúde</a><a href="#sobre">Quem faz</a></div><div><b>Acompanhe</b><a href="https://instagram.com/aagenciaangelo" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@agenciaangelo" target="_blank" rel="noopener">YouTube</a></div><div><b>Contato</b><a href="https://wa.me/5584991236489" target="_blank" rel="noopener">(84) 99123-6489</a></div></div><p class="cr">© 2026 Agência Ângelo</p></div></footer>
 
 <script>{
@@ -283,7 +283,7 @@ $('mb').onclick=()=>menu(!$('nv').classList.contains('on'));$('nv').onclick=()=>
 const S={s:'',q:'',n:''},C1=['Saúde','Comércio','Indústria','Serviços','Educação','Turismo','Outra'],C2=['Assessoria mensal','Consultoria','Produção sob demanda','Vídeo','Site','Tráfego pago','Ainda não sei'];
 const chips=(el,a,key)=>{el.innerHTML=a.map(t=>`<button type="button">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){S[key]=S[key]===b.textContent?'':b.textContent;msg()}}};
 const msg=()=>{[['c1','s'],['c2','q']].forEach(([i,key])=>[...$(i).children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===S[key])));
- const n=S.n.trim();let t=`Oi! ${n?`Aqui é ${n}. `:''}Vim pelo site e quero conversar sobre a minha empresa.`;
+ const n=S.n.trim();let t=`Oi! ${n?`Aqui é ${n}. `:''}Vim pelo site e quero conversar sobre o meu marketing.`;
  if(S.s)t+=`\nÁrea: ${S.s}`;if(S.q)t+=S.q==='Ainda não sei'?'\nAinda não sei do que preciso.':`\nProcuro: ${S.q}`;
  $('ms').textContent=t;$('go').href='https://wa.me/5584991236489?text='+encodeURIComponent(t);window.claude?.hot?.snapshot?.(()=>({...S}))};
 chips($('c1'),C1,'s');chips($('c2'),C2,'q');$('nm').oninput=e=>{S.n=e.target.value;msg()};
