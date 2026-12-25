@@ -13,10 +13,11 @@ const draw=()=>{const st=cv.parentNode,w=st.clientWidth,h=st.clientHeight,dp=Mat
  const t=cl(1-p/.16);$('ht').style.opacity=t;$('ht').style.visibility=t?'visible':'hidden';$('ht').style.transform=`translateY(${-p*220}px)`;const q=cl((p-.62)/.16);$('dk').style.opacity=q*.74;$('en').style.opacity=q;
  wc.forEach((c,i)=>c.style.transform=`translateY(${(i%2?-1:1)*(p-.5)*h*.22}px)`)};
 /* cenas */
-const R=[...$('rg').children],T=[...$('sv').children],im=$('lg'),box=im.parentNode;
+const N=[...document.querySelectorAll('.pn')],K=[...document.querySelectorAll('.pn article')],T=[...$('sv').children],im=$('lg'),box=im.parentNode;
 $('fx').innerHTML='<div>'+'<svg viewBox="-4 -4 526 475"><use href="#A"/></svg>'.repeat(14)+'</div>';
 const cena=()=>{draw();if(calm)return;const h=innerHeight;
- R.forEach(l=>{const t=l.getBoundingClientRect().top;l.style.setProperty('--a',(.16+.84*cl((h*.94-t)/(h*.26))).toFixed(3))});
+ N.forEach((n,i)=>{n.style.setProperty('--tp',Math.min(90,h-n.offsetHeight-12)+'px');const x=N[i+1];if(x){const a=cl((h-x.getBoundingClientRect().top)/(h*.8));n.style.transform=a>0?`scale(${1-a*.06})`:''}});
+ K.forEach(c=>c.style.setProperty('--d',cl((h*.95-c.getBoundingClientRect().top)/(h*.32)).toFixed(3)));
  const C=$('caso').getBoundingClientRect(),run=C.height-h,p=run>40?cl(-C.top/run):cl((h-C.top)/(h+C.height));im.style.transform=`translateY(${-p*Math.max(0,im.offsetHeight-box.clientHeight)}px)`;
  T.forEach(t=>{const a=cl((h-t.getBoundingClientRect().top)/(h*.42));t.style.transform=a<1?`translateY(${(1-a)*70}px) scale(${.93+a*.07})`:''});
  const F=$('fx').getBoundingClientRect(),z=(h-F.top)/(h+F.height);$('fx').firstChild.style.transform=`translateX(${-z*34-4}vw)`};
